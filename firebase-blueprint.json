@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated RP SHOP customer or admin profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Customer display name." },
+        "email": { "type": "string", "description": "Verified Google account email." },
+        "photoUrl": { "type": "string", "description": "Profile avatar URL." },
+        "phone": { "type": "string", "description": "Contact phone number." },
+        "defaultAddress": { "type": "string", "description": "Default shipping street address." },
+        "defaultCity": { "type": "string", "description": "Default shipping city." },
+        "defaultPostalCode": { "type": "string", "description": "Default shipping postal code." },
+        "role": { "type": "string", "enum": ["customer", "admin"], "description": "Authorization role." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Server-managed admin registry document keyed by UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "RP SHOP catalog product.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["Electronics", "Fashion", "Footwear", "Audio", "Accessories"] },
+        "priceIdr": { "type": "integer" },
+        "originalPriceIdr": { "type": "integer" },
+        "stock": { "type": "integer" },
+        "imageUrl": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "category", "priceIdr", "originalPriceIdr", "stock", "imageUrl", "rating", "reviewCount", "featured", "active", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "User-scoped persisted shopping cart item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "productCategory": { "type": "string" },
+        "productImageUrl": { "type": "string" },
+        "unitPriceIdr": { "type": "integer" },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productName", "productCategory", "productImageUrl", "unitPriceIdr", "quantity", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "User-scoped persisted wishlist item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "productCategory": { "type": "string" },
+        "productImageUrl": { "type": "string" },
+        "priceIdr": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productName", "productCategory", "productImageUrl", "priceIdr", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with pricing breakdown, Midtrans payment state, and tracking status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotalIdr": { "type": "integer" },
+        "discountIdr": { "type": "integer" },
+        "shippingCostIdr": { "type": "integer" },
+        "taxIdr": { "type": "integer" },
+        "totalIdr": { "type": "integer" },
+        "promoCode": { "type": "string" },
+        "shippingMethod": { "type": "string", "enum": ["STANDARD", "EXPRESS", "SAME_DAY"] },
+        "recipientName": { "type": "string" },
+        "recipientPhone": { "type": "string" },
+        "shippingAddressLine": { "type": "string" },
+        "shippingCity": { "type": "string" },
+        "shippingPostalCode": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["MIDTRANS_SNAP", "BANK_TRANSFER", "EWALLET", "COD"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING_PAYMENT", "PAID", "FAILED", "EXPIRED"] },
+        "orderStatus": { "type": "string", "enum": ["PENDING", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED"] },
+        "midtransToken": { "type": "string" },
+        "midtransRedirectUrl": { "type": "string" },
+        "trackingNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "orderNumber", "customerName", "customerEmail", "items",
+        "subtotalIdr", "discountIdr", "shippingCostIdr", "taxIdr", "totalIdr",
+        "promoCode", "shippingMethod", "recipientName", "recipientPhone",
+        "shippingAddressLine", "shippingCity", "shippingPostalCode",
+        "paymentMethod", "paymentStatus", "orderStatus",
+        "midtransToken", "midtransRedirectUrl", "trackingNumber",
+        "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted admin UID allowlist."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and saved checkout details."
+    },
+    "/users/{userId}/cart/{productId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "User shopping cart items."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "User saved wishlist items."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "RP SHOP product catalog."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "RP SHOP orders and tracking lifecycle."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">RP SHOP</string>
+    <string name="brand_tagline">Curated Goods. Instant Checkout.</string>
+    <string name="auth_title">Welcome to RP SHOP</string>
+    <string name="auth_subtitle">Sign in with Google to sync your cart, wishlist, and live order tracking across devices.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="nav_home">Shop</string>
+    <string name="nav_wishlist">Wishlist</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_profile">Account</string>
+    <string name="search_products_hint">Search RP SHOP catalog...</string>
+    <string name="empty_catalog_title">No products match</string>
+    <string name="empty_cart_title">Your RP SHOP bag is empty</string>
+    <string name="empty_wishlist_title">Nothing saved yet</string>
+    <string name="empty_orders_title">No orders placed yet</string>
+    <string name="retry_action">Try Again</string>
+</resources>
